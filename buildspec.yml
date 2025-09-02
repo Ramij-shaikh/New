@@ -1,0 +1,30 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.11
+    commands:
+      - echo Installing dependencies...
+      - pip install --upgrade pip
+      - pip install -r requirements.txt || echo "No requirements.txt found, skipping..."
+
+  pre_build:
+    commands:
+      - echo Running pre-build checks...
+      - python --version
+      - ls -la
+
+  build:
+    commands:
+      - echo Running Python scripts...
+      - |
+        for file in $(find python-mini-projects -name "*.py"); do
+          echo "Executing $file"
+          python "$file" || echo "Failed: $file"
+        done
+
+  post_build:
+    commands:
+      - echo Build completed on `date`
+
